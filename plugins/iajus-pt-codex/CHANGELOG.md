@@ -56,7 +56,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 ### Alterado (incompatível)
 
 - As skills passam a usar o catálogo novo do MCP, servido no mesmo endereço `https://pt.mcp.iajus.com.br/mcp`: `pesquisar_decisoes`, `pesquisar_precedentes`, `consultar_acervo`, `abrir_painel_iajus` e a pesquisa Lex (`pesquisa_juridica_lex`, `pesquisa_profunda_lex`, `consultar_tarefa_lex`, `cancelar_tarefa_lex`). Os nomes antigos deixam de ser ensinados.
-- A pesquisa Lex é beta, com limites por conta partilhados entre os anfitriões: pesquisa comum 3 por dia e 10 por semana, profunda 1 por dia e 7 por semana. As skills mostram o saldo e a renovação devolvidos em `limites` e não repetem a chamada depois de uma recusa por limite.
+- A pesquisa Lex é beta, com limites por conta partilhados entre os anfitriões: no beta, o uso segue condições exclusivas. As skills mostram o saldo e a renovação devolvidos em `limites` e não repetem a chamada depois de uma recusa por limite.
 - O pedido para apagar uma conversa encaminha para https://iajus.pt/contacto.
 - Exige a ligação OAuth já a servir o catálogo novo.
 

@@ -27,7 +27,7 @@ codex mcp login iajus-pt
 
 ## O que ganha
 
-- **Pesquisa de jurisprudência portuguesa** em modalidades complementares (multimodal, semântica e por identificador), sempre com sumário e ligação de origem identificada.
+- **Pesquisa de jurisprudência portuguesa** em quatro modalidades (híbrida, semântica, textual e por expressão), com sumário e ligação de origem quando disponíveis. Para procurar um número de processo ou ECLI, use o texto indexado e confirme o identificador nos metadados devolvidos.
 - **Proveniência sem rótulos enganosos**: em resultados do Tribunal Constitucional, `dgsi.pt/atco1` é um espelho histórico; o portal em `tribunalconstitucional.pt` é a fonte oficial. Nos restantes órgãos, a ligação é apresentada como origem, sem presumir oficialidade apenas pelo domínio.
 - **Precedente qualificado**: os acórdãos uniformizadores de jurisprudência (AUJ) do Supremo Tribunal de Justiça, citáveis pelo teor. A base **não regista a vigência** destes acórdãos e o plugin não a afirma: confirme o estado na fonte competente indicada para o órgão.
 - **Estado do corpus ao vivo**: confirme a cobertura atual antes de concluir que não há resultados.
