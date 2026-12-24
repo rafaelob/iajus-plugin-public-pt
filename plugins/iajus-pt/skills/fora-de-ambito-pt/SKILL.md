@@ -21,7 +21,7 @@ Em perguntas sobre direitos, deveres ou regime de uma categoria, a norma aplicá
 
 ## Limites
 
-Esta ligação não tem ferramenta registada para legislação, doutrina, vigência de normas, leitura da íntegra de uma decisão, histórico de redações de um precedente ou relações entre decisões. Não transporte filtros ou capacidades do perfil brasileiro para Portugal, nem substitua a ligação portuguesa pela brasileira.
+Esta ligação não tem ferramenta registada para legislação, doutrina, vigência de normas, leitura da íntegra de uma decisão, histórico de redações de um precedente ou relações entre decisões. Não transporte filtros ou capacidades do perfil brasileiro para Portugal, nem substitua a ligação portuguesa pela brasileira, mesmo com aviso: direito brasileiro não responde a uma pergunta de direito português.
 
 Só diga que uma capacidade está disponível se a ferramenta correspondente aparecer nesta ligação. Se não houver uma ferramenta adequada, explique o limite e ofereça a alternativa disponível, como a ligação de origem devolvida ou o documento fornecido pelo utilizador, sem anunciar funções futuras. Uma ligação ou metadados não demonstram que a íntegra foi lida ou que há direitos de redistribuição.
 

@@ -2,6 +2,34 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [2.0.31] - 2026-12-23
+
+### Alterado
+
+- A skill de pesquisa indica os códigos dos principais tribunais e começa logo pela pesquisa, sem consultar antes a cobertura do acervo. Nenhuma ferramenta ou parâmetro muda.
+
+## [2.0.30] - 2026-12-23
+
+### Alterado
+
+- README: o texto da consulta pode ser enviado a um subcontratante externo (OpenAI ou Google), só para gerar o vetor de pesquisa, tanto na pesquisa híbrida como na pesquisa por sentido. Antes, o README referia apenas a pesquisa por sentido. Nenhuma ferramenta, rota ou schema muda.
+
+## [2.0.29] - 2026-12-23
+
+### Alterado
+
+- Quando uma parte da pesquisa não termina, o assistente mostra o que já veio, diz o que faltou e continua do ponto certo, em vez de recomeçar ou de apresentar a resposta como completa.
+- A expressão exata e a mesma ideia passam a ser pedidos diferentes: um acórdão com argumento semelhante nunca é apresentado como prova de que a expressão lá está escrita.
+- O ano que faz parte do número do processo já não é confundido com o ano do acórdão, e os filtros pedidos mantêm-se de página para página.
+- Antes de concluir que não há resultados, o assistente vê a cobertura por tribunal e por ano. A pesquisa fica sempre na coleção portuguesa.
+- As sugestões iniciais pedem um argumento semelhante, uma expressão literal e um AUJ pelo número. O README passa a indicar também o veredicto NÃO VERIFICÁVEL. Nenhuma ferramenta, rota ou schema muda.
+
+## [2.0.28] - 2026-12-16
+
+### Alterado
+
+- `pesquisar-jurisprudencia-pt`: uma pesquisa concluída sem resultados é um zero medido neste recorte, não uma falha; o assistente não repete a mesma pesquisa e diz que isso não prova que a decisão não exista. Nenhuma ferramenta, rota ou schema muda.
+
 ## [2.0.22] - 2026-10-28
 
 ### Alterado
