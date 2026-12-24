@@ -29,6 +29,7 @@ Leia o estado e as_of de cada secção separadamente. Informe quais secções fo
 - Só reporte zero medido quando a secção respondeu com medição concluída e total igual a zero.
 - Um indicador nao_medido ou NOT_MEASURED, uma secção ausente, um erro ou um tempo de espera excedido não significam zero.
 - Se a resposta for parcial, identifique as secções ou partes que ficaram por medir. Uma secção bem-sucedida não valida as restantes.
+- A cobertura varia por tribunal e por ano: responda sobre o órgão e o período perguntados, com os números devolvidos, e não generalize para «todos os acórdãos».
 - Trate as_of como o instante daquela medição. Não afirme atualidade, total final ou completude que a resposta não confirma.
 
 Reporte os valores e a proveniência como foram devolvidos. as_of refere-se à medição do acervo, não à vigência de uma norma nem à data de um julgamento. A cobertura não prova acesso à íntegra de cada documento, direitos de redistribuição, estatísticas privadas ou cobertura de fontes que não aparecem na resposta.

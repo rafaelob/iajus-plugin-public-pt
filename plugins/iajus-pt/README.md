@@ -26,7 +26,8 @@ de pesquisa orientam o Claude a verificar o registo e a proveniência da ligaç�
     por descritor ou por ECLI escrito no texto; o resultado traz a ligação de origem, e o ECLI
     não vem no envelope.
   - `verificar-citacoes-pt` - confere as citações de jurisprudência de uma peça contra a fonte,
-    com veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA / FORA DE ÂMBITO).
+    com veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
+    NÃO VERIFICÁVEL / FORA DE ÂMBITO).
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
   - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
     da decisão, relações entre decisões) e como responder sem citar direito português de memória.
@@ -90,6 +91,8 @@ Depois de instalar e ligar, peça em linguagem natural; o Claude escolhe a skill
   ligar o conector `iajus-pt` no separador **Connectors** do plugin.
 - **Recusa por plano ou limite:** não se resolve a voltar a autenticar-se. Leia o limite indicado
   no retorno e, se persistir, contacte o suporte.
+- **Pesquisa incompleta:** quando uma parte da pesquisa não termina, o assistente usa o que veio, diz
+  o que faltou e continua apenas com o cursor devolvido, sem apresentar o resultado como completo.
 - **Zero resultados:** um zero não prova que a decisão não exista. Experimente outra
   modalidade (híbrida, semântica, textual ou expressão), alargue o tribunal e o período e consulte
   a cobertura com `consultar_acervo`. A pesquisa por número de processo ou ECLI procura no texto
@@ -134,8 +137,9 @@ utilizador, e as skills não pré-autorizam nenhuma.
   (`pesquisar_decisoes`, `pesquisar_precedentes`, `consultar_acervo`), o texto da consulta pode
   ser conservado após um filtro automático de dados pessoais e credenciais. Esse filtro não
   garante anonimização. Também ficam registos de utilização (ferramenta, recortes como o
-  tribunal e o ano, data, hora e resultado). Na pesquisa por sentido, o texto pode ser enviado a
-  subcontratantes externos de vetores (OpenAI ou Google) apenas para gerar o vetor de pesquisa.
+  tribunal e o ano, data, hora e resultado). Nas pesquisas híbrida e por sentido, o texto pode
+  ser enviado a subcontratantes externos de vetores (OpenAI ou Google) apenas para gerar o vetor
+  de pesquisa.
 - **Política de privacidade:** <https://iajus.pt/privacidade>.
 - **Termos de utilização:** <https://iajus.pt/termos>.
 - **Suporte:** <https://iajus.pt/contacto.html>.

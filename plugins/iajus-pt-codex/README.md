@@ -20,7 +20,7 @@ proveniência da ligação e a nunca citar de memória.
     descritor ou por ECLI escrito no texto; o resultado traz a ligação de origem, e o ECLI não
     vem no envelope.
   - `verificar-citacoes-pt` - veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
-    FORA DE ÂMBITO) contra o registo e a ligação de origem.
+    NÃO VERIFICÁVEL / FORA DE ÂMBITO) contra o registo e a ligação de origem.
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
   - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
     da decisão, relações entre decisões) e como responder sem citar direito português de memória.
@@ -58,13 +58,16 @@ sessão.
   (`pesquisar_decisoes`, `pesquisar_precedentes`, `consultar_acervo`), o texto da consulta pode
   ser conservado após um filtro automático de dados pessoais e credenciais. Esse filtro não
   garante anonimização. Também ficam registos de utilização (ferramenta, recortes como o
-  tribunal e o ano, data, hora e resultado). Na pesquisa por sentido, o texto pode ser enviado a
-  subcontratantes externos de vetores (OpenAI ou Google) apenas para gerar o vetor de pesquisa.
+  tribunal e o ano, data, hora e resultado). Nas pesquisas híbrida e por sentido, o texto pode
+  ser enviado a subcontratantes externos de vetores (OpenAI ou Google) apenas para gerar o vetor
+  de pesquisa.
 - **Política de privacidade:** <https://iajus.pt/privacidade>.
 - Não inclua dados pessoais, credenciais nem outros dados sensíveis nas consultas.
 
 ## Notas
 
+- **Pesquisa incompleta:** quando uma parte da pesquisa não termina, o assistente usa o que veio, diz
+  o que faltou e continua apenas com o cursor devolvido, sem apresentar o resultado como completo.
 - O conector pesquisa em seu nome e nem todas as ferramentas são apenas de leitura. `pesquisar_decisoes` e
   `consultar_acervo` só leem; `pesquisar_precedentes` pode encaminhar registos de baixa confiança
   para nova verificação.
