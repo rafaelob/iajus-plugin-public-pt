@@ -21,9 +21,9 @@
   "name": "iajus-pt",
   "repository": "https://github.com/rafaelob/iajus-plugin-public-pt",
   "suggestedPrompts": [
-    "Pesquise acórdãos portugueses sobre responsabilidade civil e cite as ligações de origem com a respetiva proveniência.",
-    "Localize o acórdão uniformizador aplicável no Supremo e cite a ligação de origem com a respetiva proveniência.",
-    "Antes de concluir que não há resultados, reformule a pesquisa noutra modalidade e diga o que já tentou."
+    "Encontre acórdãos portugueses com argumento semelhante a este sobre responsabilidade civil e cite a ligação de origem.",
+    "Verifique se «abuso de direito» aparece literalmente num acórdão e mostre o excerto e a ligação de origem.",
+    "Localize o AUJ 1/2024 do Supremo Tribunal de Justiça e cite a ligação de origem com a respetiva proveniência."
   ],
-  "version": "2.0.26"
+  "version": "2.0.31"
 }
