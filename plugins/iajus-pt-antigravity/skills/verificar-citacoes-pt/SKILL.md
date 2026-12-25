@@ -28,6 +28,8 @@ Exemplo para um excerto entre aspas:
 
 Construa busca segundo o modo e os filtros portugueses que esse modo aceita (ver pesquisar-jurisprudencia-pt). Para o número oficial de AUJ, por exemplo, use `{"busca": {"numero": "1/2024", "filtros": {"tipo": "auj", "tribunal": "pt_stj"}}}`. O número foi publicado no [Diário da República em 02/02/2024](https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-justica/1-2024-840060199); isso não garante a sua presença no acervo IAJUS. Uma pesquisa de texto pode encontrar uma decisão que menciona o identificador, sem ser a decisão pedida.
 
+Uma paráfrase não confirma um excerto entre aspas: se a frase exata não vier no texto devolvido, a citação literal não fica confirmada, mesmo que a ideia coincida.
+
 ## Veredictos
 
 - CONFIRMADA: encontrou o registo e os campos ou excertos devolvidos sustentam a parte específica verificada. Se só confirmam a identidade, não apresente a tese como confirmada.
@@ -36,7 +38,7 @@ Construa busca segundo o modo e os filtros portugueses que esse modo aceita (ver
 - NÃO VERIFICÁVEL: erro, tempo de espera excedido, resposta parcial, medida indisponível ou excerto insuficiente para comparar a afirmação.
 - FORA DE ÂMBITO: legislação, doutrina ou jurisprudência de outro ordenamento.
 
-Reaja aos sinais da pesquisa como em pesquisar-jurisprudencia-pt: input_contract_refused, corrija a entrada; filtro_nao_suportado ou filtros_ignorados, preserve a restrição e informe que ela não foi aplicada. Só repita por modalidade ou fonte suportada com recorte equivalente; remover ou enfraquecer a restrição exige a escolha do utilizador; parcial com janela_limitada, continue pelo cursor. Em pesquisa incompleta com falha_busca ou timeout, declare o pedido original NÃO VERIFICÁVEL; uma tentativa mais estreita não completa o recorte original. Confirme a identidade pelos campos disponíveis: um acórdão que apenas cita o número não é o processo citado.
+Reaja aos sinais da pesquisa como em pesquisar-jurisprudencia-pt: input_contract_refused, corrija a entrada; filtro_nao_suportado ou filtros_ignorados, preserve a restrição e informe que ela não foi aplicada. Só repita por modalidade ou fonte suportada com recorte equivalente; remover ou enfraquecer a restrição exige a escolha do utilizador; parcial, use o que veio, mas só declare NÃO LOCALIZADA depois de uma pesquisa concluída; completa com janela_limitada ou paginacao em busca_motivos, há mais para ver: continue pelo page_info.next_cursor devolvido; rate_limited, aguarde o retry_after_ms e repita uma vez. Em pesquisa incompleta com falha_busca ou timeout, declare o pedido original NÃO VERIFICÁVEL; uma tentativa mais estreita não completa o recorte original. Confirme a identidade pelos campos disponíveis: um acórdão que apenas cita o número não é o processo citado.
 
 Separe a confirmação de identidade pelos metadados da confirmação de uma afirmação pelo excerto. Votos, resultado, fundamentação ou tese exigem texto que os sustente; sem ele, declare a afirmação NÃO VERIFICÁVEL. Se o utilizador contestar o veredicto, volte a consultar com os identificadores disponíveis e indique o que conseguiu confirmar.
 

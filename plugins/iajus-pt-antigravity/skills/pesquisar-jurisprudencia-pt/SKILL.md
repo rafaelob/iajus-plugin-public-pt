@@ -7,7 +7,26 @@ description: Pesquisa jurisprudência portuguesa com pesquisar_decisoes e pesqui
 
 Se a ligação devolver 401 ou pedir autenticação, oriente o restabelecimento da ligação no Antigravity: em Agent settings, separador Customizations, use Authenticate junto do servidor IAJUS PT deste plugin e conclua o início de sessão no navegador. Não peça códigos de acesso nem palavras-passe na conversa. Uma recusa de permissão ou de plano não se resolve repetindo a autenticação: informe o limite devolvido. Se uma ferramenta não estiver listada após a autenticação, informe que está indisponível nesta ligação; não invente nomes nem responda quanto ao mérito jurídico de memória.
 
-Veja primeiro as ferramentas expostas nesta ligação e use apenas as que aparecem, segundo o respetivo esquema. Para conhecer o recorte antes de pesquisar por tribunal ou de concluir que não há resultados, consulte consultar_acervo, se estiver disponível, e indique o estado e o as_of da secção relevante. Se a medição estiver indisponível ou for parcial, diga-o e prossiga com a pesquisa possível, sem alegar cobertura completa. Pesquise decisões com pesquisar_decisoes e precedentes qualificados com pesquisar_precedentes; confira depois cada citação como indicado em verificar-citacoes-pt.
+Veja primeiro as ferramentas expostas nesta ligação e use apenas as que aparecem, segundo o respetivo esquema. Comece pela pesquisa. Consulte consultar_acervo, se estiver disponível, quando a pergunta for sobre a cobertura ou antes de concluir que não há resultados, e indique o estado e o as_of da secção relevante. A cobertura varia por tribunal e por ano. Se a medição estiver indisponível ou for parcial, diga-o e prossiga com a pesquisa possível, sem alegar cobertura completa. Pesquise decisões com pesquisar_decisoes e precedentes qualificados com pesquisar_precedentes; confira depois cada citação como indicado em verificar-citacoes-pt.
+
+## A pesquisa terminou? Continue ou avise
+
+Leia error_code, busca_status, busca_motivos, aviso_busca e filtros_ignorados antes de responder. Um resultado parcial serve, com o limite dito. Só o zero medido permite dizer que algo não consta do acervo, e apenas neste recorte.
+
+| Sinal | O que fazer |
+|---|---|
+| parcial | Uma parte da pesquisa não terminou. Use o que veio, diga o que faltou e não conclua que não há mais nada. |
+| completa, com janela_limitada ou paginacao em busca_motivos | A pesquisa terminou, mas há mais para ver. Continue com page_info.next_cursor ou refine o recorte; a lista não é o conjunto. |
+| incompleta, com falha_busca ou timeout | A pesquisa não terminou. Se repetir com um recorte mais estreito, identifique-o; o resultado não completa o pedido original. Indique a falha, nunca «não encontrado». |
+| completa com zero resultados | Zero medido neste recorte, não uma falha; não repita a mesma pesquisa. Diga que não consta do acervo para este pedido, o que não prova que a decisão não exista, e, se vier link_pesquisa_geral, ofereça-o como pesquisa pública do tribunal. |
+| rate_limited | A ferramenta não foi executada. Aguarde o retry_after_ms e repita a mesma chamada uma vez. |
+| cursor_invalido, cursor_expirado ou cursor_resultados_alterados | Refaça a mesma pesquisa sem cursor e não conte a primeira página repetida como resultados novos. |
+| input_contract_refused | A entrada não foi lida (expressão regular malformada, tipo inexistente). Reformule como a mensagem indicar; não é falha do acervo. |
+| filtro_nao_suportado, ou filtros_ignorados não vazio | O filtro não foi aplicado. Preserve a restrição do utilizador e informe a limitação. Só repita por outra modalidade com o mesmo filtro e recorte equivalente; se for preciso remover ou enfraquecer a restrição, pare e pergunte. |
+
+Continue apenas com o cursor que a resposta trouxe, com a mesma consulta, filtros e limite. Sem cursor, só diga que os resultados terminaram se a resposta vier completa e sem janela_limitada nem paginacao; caso contrário, explique o limite. Não construa um cursor nem deduza a última página de uma lista curta. Se a aplicação desistir de esperar, o resultado é desconhecido, não zero. Não prometa tempos de resposta.
+
+Se o acervo português não tiver a resposta, diga-o e fique por aí: não use a ligação brasileira nem decisões de outro país, mesmo com aviso.
 
 ## Escolher a modalidade
 
@@ -18,6 +37,8 @@ Veja primeiro as ferramentas expostas nesta ligação e use apenas as que aparec
 | Termos presentes no texto, frase exata ou tentativa por número de processo | textual |
 | Padrão literal ou forma de citação (por exemplo um ECLI) | expressao |
 
+Para saber se uma frase aparece, use textual com frase_exata; para encontrar um argumento semelhante, use hibrida ou semantica. Uma paráfrase ou a primeira posição da lista não prova que a frase consta: se só houver excertos parecidos, diga que a frase exata não foi localizada. O ano dentro de um número («n.º 1/2024») identifica o ato; ano_min e ano_max filtram a data do julgamento. Mantenha o tribunal e o período pedidos em todas as páginas.
+
 A entrada é fechada e varia por modo; consulta é obrigatória em hibrida, semantica e textual, e expressao é obrigatória em expressao. Use apenas filtros que o modo aceita:
 
 - hibrida: tribunal, classe, tipo_recurso e os campos comuns;
@@ -25,7 +46,7 @@ A entrada é fechada e varia por modo; consulta é obrigatória em hibrida, sema
 - textual: tribunal, classe_sigla, frase_exata e os campos comuns;
 - expressao: tribunal, classe_sigla, ignorar_maiusculas, allow_unindexed_scan e os campos comuns.
 
-Os campos comuns são ano_min, ano_max, data_julgamento_min e data_julgamento_max (AAAA-MM-DD), relator, orgao_julgador, tipo e tipo_unidade. limite vai de 1 a 100 e, por defeito, é 20; ajuste à quantidade pedida. Em textual e expressao há também ordenar_por (textual: relevancia, ano ou tamanho; expressao: ano ou tamanho), direcao_ordenacao (asc ou desc) e tamanho_pagina. Os códigos de tribunal aceites vêm do acervo: consulte a secção orgaos de consultar_acervo em vez de os adivinhar.
+Os campos comuns são ano_min, ano_max, data_julgamento_min e data_julgamento_max (AAAA-MM-DD), relator, orgao_julgador, tipo e tipo_unidade. limite vai de 1 a 100 e, por defeito, é 20; ajuste à quantidade pedida. Em textual e expressao há também ordenar_por (textual: relevancia, ano ou tamanho; expressao: ano ou tamanho), direcao_ordenacao (asc ou desc) e tamanho_pagina. Em tribunal, use um código por chamada: pt_trl (Relação de Lisboa), pt_trp (Porto), pt_trc (Coimbra), pt_tre (Évora), pt_trg (Guimarães), pt_stj, pt_sta, pt_tc, pt_tcas (Sul) e pt_tcan (Norte). Para todas as Relações, omita o tribunal e diga que a pesquisa abrangeu todos os tribunais, ou faça uma chamada por Relação. Para outro órgão, veja o código na secção orgaos de consultar_acervo, sem o adivinhar.
 
 Exemplos (os argumentos completos de cada chamada):
 
@@ -37,7 +58,7 @@ Exemplos (os argumentos completos de cada chamada):
 {"busca": {"modo": "textual", "consulta": "abuso de direito", "filtros": {"frase_exata": true}}}
 ```
 
-Para obter mais resultados, repita consulta, filtros e limite com page_info.next_cursor em busca.cursor. Pare na quantidade pedida ou quando não houver continuação; não percorra todas as páginas sem necessidade. Híbrida, semântica e textual percorrem uma janela de até três páginas, limitada a 100 resultados; expressão usa a paginação do executor e pode não ter cursor na pesquisa sem índice. Fim da janela ou truncated não prova fim do acervo: refine o recorte. Cursor expirado, inválido ou ranking alterado exige reiniciar, sem contar a primeira página repetida como novos resultados.
+Para obter mais resultados, repita consulta, filtros e limite com page_info.next_cursor em busca.cursor. Pare na quantidade pedida ou quando não houver continuação; não percorra todas as páginas sem necessidade. Híbrida, semântica e textual percorrem uma janela de até três páginas, limitada a 100 resultados; expressão usa a paginação do executor e pode não ter cursor na pesquisa sem índice. O fim da janela não prova o fim do acervo: refine o recorte.
 
 Em expressao, use uma expressão regular POSIX com âncora literal e escape os caracteres especiais dos identificadores. Só permita allow_unindexed_scan quando o pedido justificar uma pesquisa sem essa âncora. ignorar_maiusculas não elimina diferenças de acentuação.
 
@@ -71,17 +92,7 @@ Cite apenas elementos devolvidos: tribunal, número do processo ou do AUJ, data,
 
 A data do julgamento situa o acórdão; não prova a redação nem a vigência de uma norma nessa data ou hoje. Se a pergunta depender do direito aplicável num dado momento, consulte a fonte normativa oficial adequada e indique que a pesquisa jurisprudencial, por si, não verifica a vigência.
 
-Uma pesquisa concluída sem resultados é zero para esse pedido e recorte. Erro, tempo de espera excedido, interrupção, resposta parcial ou medida indisponível não são ausência. Não trate o limite de resultados como censo nem afirme completude.
-
-## Recusas e selos da pesquisa
-
-Leia error_code, busca_status (completa, parcial ou incompleta), busca_motivos, aviso_busca e filtros_ignorados antes de responder:
-
-- input_contract_refused: a entrada não foi lida (expressão regular malformada, tipo inexistente). Reformule como a mensagem indicar e repita; não é falha do acervo.
-- filtro_nao_suportado, ou filtros_ignorados não vazio: o filtro nomeado não foi aplicado. Preserve a restrição do utilizador e informe essa limitação; não apresente resultados como se o recorte tivesse sido aplicado. Só repita através de outra modalidade ou fonte suportada se mantiver o mesmo filtro e um recorte equivalente. Se isso exigir remover ou enfraquecer a restrição, pare e pergunte ao utilizador se pretende uma pesquisa mais ampla.
-- parcial com janela_limitada: viu-se apenas uma janela. Continue com page_info.next_cursor ou refine o recorte; a lista não é o conjunto.
-- incompleta, com falha_busca ou timeout: a pesquisa não terminou. Se repetir com um recorte mais estreito, identifique-o; o resultado não completa o pedido original. Indique a falha da pesquisa original, nunca «não encontrado».
-- completa com zero resultados: zero medido neste recorte; diga que não consta do acervo para este pedido e, se vier link_pesquisa_geral, ofereça-o como pesquisa pública do tribunal.
+Não trate o limite de resultados como censo nem afirme completude.
 
 ## Fundamentação
 
