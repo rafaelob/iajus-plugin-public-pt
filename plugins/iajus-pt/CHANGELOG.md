@@ -3,6 +3,13 @@
 Todas as alterações relevantes deste plugin são registadas aqui. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [2.0.27] - 2026-12-28
+
+### Alterado
+
+- Os quatro subagentes têm a mesma estrutura: tarefa, o que pedir e o que entregar. As regras não mudam.
+- A descrição de cada skill indica a skill vizinha que trata do pedido parecido. Nenhuma ferramenta muda com esta versão.
+
 ## [2.0.26] - 2026-12-28
 
 ### Adicionado

@@ -1,6 +1,6 @@
 ---
 name: verificar-citacoes-pt
-description: "Confere uma a uma as citações de jurisprudência portuguesa de um texto: existência, tribunal, data, espécie e fidelidade ao excerto, com um veredicto para cada uma. Use antes de entregar uma peça ou quando perguntarem se um acórdão citado existe ou diz o que lhe atribuem."
+description: "Confere uma a uma as citações de jurisprudência portuguesa de um texto: existência, tribunal, data, espécie e fidelidade ao excerto, com um veredicto para cada uma. Use antes de entregar uma peça ou quando perguntarem se um acórdão citado existe ou diz o que lhe atribuem. Para procurar decisões novas, use pesquisar-jurisprudencia-pt."
 ---
 
 # Verificar citações de jurisprudência portuguesa (IAJUS)

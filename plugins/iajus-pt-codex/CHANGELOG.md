@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [2.0.36] - 2026-12-28
+
+### Alterado
+
+- A descrição de cada skill indica a skill vizinha que trata do pedido parecido. Nenhuma ferramenta muda com esta versão.
+
 ## [2.0.35] - 2026-12-28
 
 ### Adicionado

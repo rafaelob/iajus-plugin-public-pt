@@ -1,6 +1,6 @@
 ---
 name: fora-de-ambito-pt
-description: "Diz o que a ligação portuguesa não serve e para onde remeter. Use quando pedirem o texto ou a vigência de uma lei portuguesa, doutrina, a íntegra de uma decisão, relações entre decisões, sentenças de primeira instância ou direito brasileiro."
+description: "Diz o que a ligação portuguesa não serve e para onde remeter. Use quando pedirem o texto ou a vigência de uma lei portuguesa, doutrina, a íntegra de uma decisão, relações entre decisões, sentenças de primeira instância ou direito brasileiro. Para saber que tribunais e anos o acervo cobre, use estado-corpus-pt."
 ---
 
 # Âmbito da ligação portuguesa IAJUS
