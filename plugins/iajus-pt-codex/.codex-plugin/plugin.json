@@ -1,7 +1,7 @@
 {
   "name": "iajus-pt",
-  "version": "2.0.31",
-  "description": "Pesquise e cite jurisprudência portuguesa através do servidor MCP remoto IAJUS. Inclui acórdãos dos tribunais superiores e das Relações através da DGSI, acórdãos uniformizadores de jurisprudência e quatro instruções de pesquisa em português de Portugal para pesquisar, verificar citações, consultar a cobertura do acervo e respeitar os limites da ligação. Instala as instruções e o servidor MCP em conjunto, com autenticação OAuth 2.1.",
+  "version": "2.0.35",
+  "description": "Pesquise e cite jurisprudência portuguesa através do servidor MCP remoto IAJUS. Separa acórdãos, decisões singulares e acórdãos uniformizadores e cita cada espécie à maneira portuguesa. Inclui quatro skills em português de Portugal (pesquisa, verificação de citações, cobertura do acervo e limites da ligação) e roteiros para dossiê, uniformização e teste de uma tese. Autenticação OAuth 2.1.",
   "author": {
     "name": "Celeris Juris Tecnologia e Inteligência Jurídica LTDA",
     "email": "contato@iajus.com.br",
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "IAJUS - Jurisprudência PT",
     "shortDescription": "Pesquisa jurídica portuguesa",
-    "longDescription": "Pesquise decisões dos tribunais portugueses sobre uma questão jurídica ou localize um acórdão uniformizador de jurisprudência (AUJ) pelo número e ano. Identifique tribunal, processo, data e proveniência nos registos devolvidos e confira cada citação pelos metadados ou excertos disponíveis. Os metadados podem confirmar a identidade de um acórdão. Confirmar a fundamentação exige um excerto que a sustente. Esta ligação não lê a íntegra das decisões nem pesquisa legislação ou vigência normativa. Consulte a cobertura e o instante de medição do acervo. Uma pesquisa vazia não prova ausência de jurisprudência. No Tribunal Constitucional, dgsi.pt/atco1 é um espelho histórico e tribunalconstitucional.pt é o portal oficial. Inclui quatro instruções em português de Portugal e requer uma conta IAJUS com acesso ao serviço português.",
+    "longDescription": "Pesquise decisões dos tribunais portugueses sobre uma questão jurídica ou localize um acórdão uniformizador de jurisprudência (AUJ) pelo número e ano. Separe acórdãos, decisões singulares e acórdãos uniformizadores e cite cada um à maneira portuguesa. Identifique tribunal, processo, data e proveniência nos registos devolvidos e confira cada citação pelos metadados ou excertos disponíveis. Confirmar a fundamentação exige um excerto que a sustente. Esta ligação não lê a íntegra das decisões nem pesquisa legislação ou vigência normativa. Consulte a cobertura e o instante de medição do acervo. Uma pesquisa vazia não prova ausência de jurisprudência. No Tribunal Constitucional, dgsi.pt/atco1 é um espelho histórico e tribunalconstitucional.pt é o portal oficial. Requer uma conta IAJUS com acesso ao serviço português.",
     "developerName": "Celeris Juris Tecnologia e Inteligência Jurídica LTDA",
     "category": "Education & Research",
     "capabilities": ["Portuguese judgments", "AUJ lookup", "Citation verification", "Collection coverage"],
@@ -25,8 +25,8 @@
     "privacyPolicyURL": "https://iajus.pt/privacidade",
     "termsOfServiceURL": "https://iajus.pt/termos",
     "defaultPrompt": [
-      "Encontre acórdãos portugueses com argumento semelhante a este sobre responsabilidade civil e cite a ligação de origem.",
-      "Verifique se «abuso de direito» aparece literalmente num acórdão e mostre o excerto e a ligação de origem.",
+      "Pesquise decisões das Relações sobre responsabilidade civil do médico, separe-as por espécie e cite a ligação de origem.",
+      "Confira as citações deste texto: existência, tribunal, data e espécie, com um veredicto para cada uma.",
       "Localize o AUJ 1/2024 do Supremo Tribunal de Justiça e cite a ligação de origem com a respetiva proveniência."
     ],
     "composerIcon": "./assets/iajus-pt-icon-512.png",
