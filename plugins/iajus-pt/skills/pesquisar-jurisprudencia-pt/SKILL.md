@@ -1,6 +1,6 @@
 ---
 name: pesquisar-jurisprudencia-pt
-description: "Pesquisa jurisprudência portuguesa (acórdãos, decisões singulares e acórdãos uniformizadores) por tema, frase exata ou número, separa as espécies e cita à maneira portuguesa. Use quando pedirem decisões do STJ, do STA, das Relações, dos TCA, do Tribunal Constitucional ou do Tribunal de Contas."
+description: "Pesquisa jurisprudência portuguesa (acórdãos, decisões singulares e acórdãos uniformizadores) por tema, frase exata ou número, separa as espécies e cita à maneira portuguesa. Use quando pedirem decisões do STJ, do STA, das Relações, dos TCA, do Tribunal Constitucional ou do Tribunal de Contas. Para conferir citações já escritas, use verificar-citacoes-pt."
 ---
 
 # Pesquisar jurisprudência portuguesa (IAJUS)

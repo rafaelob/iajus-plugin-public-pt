@@ -3,7 +3,7 @@
   "name": "iajus-pt",
   "displayName": "IAJUS - Jurisprudência PT",
   "description": "Pesquise e cite jurisprudência portuguesa através do servidor MCP remoto IAJUS. Separa acórdãos, decisões singulares e acórdãos uniformizadores e cita cada espécie à maneira portuguesa. Inclui quatro skills em português de Portugal (pesquisa, verificação de citações, cobertura do acervo e limites da ligação) e quatro subagentes: dossiê, conferência de citações, uniformização e teste de uma tese. Autenticação OAuth 2.1.",
-  "version": "2.0.26",
+  "version": "2.0.27",
   "author": { "name": "Celeris Juris Tecnologia e Inteligência Jurídica LTDA", "email": "contato@iajus.com.br" },
   "homepage": "https://iajus.pt",
   "icon": "./assets/iajus-pt-icon-512.png",

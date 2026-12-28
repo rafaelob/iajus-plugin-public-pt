@@ -1,6 +1,6 @@
 ---
 name: estado-corpus-pt
-description: "Mostra que tribunais, anos e precedentes o acervo português da IAJUS cobre e quando foi medido, e distingue zero medido de secção não medida ou falha. Use quando perguntarem pela cobertura ou pela atualidade, ou antes de concluir que algo não existe no acervo."
+description: "Mostra que tribunais, anos e precedentes o acervo português da IAJUS cobre e quando foi medido, e distingue zero medido de secção não medida ou falha. Use quando perguntarem pela cobertura ou pela atualidade, ou antes de concluir que algo não existe no acervo. Para procurar uma decisão, use pesquisar-jurisprudencia-pt."
 ---
 
 # Estado do acervo português (IAJUS)
