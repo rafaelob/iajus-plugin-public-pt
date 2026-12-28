@@ -5,7 +5,7 @@
     "name": "Celeris Juris Tecnologia e Inteligência Jurídica LTDA",
     "url": "https://iajus.pt"
   },
-  "description": "Pesquise jurisprudência portuguesa, confira citações e consulte a cobertura do acervo, preservando a proveniência e as ligações de origem disponíveis.",
+  "description": "Pesquise jurisprudência portuguesa separada por espécie de decisão, confira citações e consulte a cobertura do acervo, preservando a proveniência e as ligações de origem disponíveis.",
   "displayName": "IAJUS - Jurisprudência PT",
   "homepage": "https://iajus.pt",
   "keywords": [
@@ -21,9 +21,9 @@
   "name": "iajus-pt",
   "repository": "https://github.com/rafaelob/iajus-plugin-public-pt",
   "suggestedPrompts": [
-    "Encontre acórdãos portugueses com argumento semelhante a este sobre responsabilidade civil e cite a ligação de origem.",
-    "Verifique se «abuso de direito» aparece literalmente num acórdão e mostre o excerto e a ligação de origem.",
+    "Pesquise decisões das Relações sobre responsabilidade civil do médico, separe-as por espécie e cite a ligação de origem.",
+    "Confira as citações deste texto: existência, tribunal, data e espécie, com um veredicto para cada uma.",
     "Localize o AUJ 1/2024 do Supremo Tribunal de Justiça e cite a ligação de origem com a respetiva proveniência."
   ],
-  "version": "2.0.31"
+  "version": "2.0.36"
 }

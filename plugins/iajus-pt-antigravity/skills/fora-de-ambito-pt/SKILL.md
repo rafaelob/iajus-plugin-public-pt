@@ -1,6 +1,6 @@
 ---
 name: fora-de-ambito-pt
-description: Distingue pesquisa jurisprudencial portuguesa de legislação, vigência, doutrina, leitura da íntegra e relações entre decisões, capacidades não registadas nesta ligação.
+description: Diz o que a ligação portuguesa não serve e para onde remeter. Use quando pedirem o texto ou a vigência de uma lei portuguesa, doutrina, a íntegra de uma decisão, relações entre decisões, sentenças de primeira instância ou direito brasileiro. Para saber que tribunais e anos o acervo cobre, use estado-corpus-pt.
 ---
 
 # Âmbito da ligação portuguesa IAJUS
@@ -13,11 +13,13 @@ Consulte primeiro a lista de ferramentas desta ligação. Use apenas nomes prese
 
 Jurisprudência portuguesa: pesquisar_decisoes (decisões), pesquisar_precedentes (precedentes qualificados, como acórdãos uniformizadores) e consultar_acervo (cobertura do acervo).
 
+Constam acórdãos e um número reduzido de decisões singulares dos tribunais superiores; sentenças de primeira instância não constam. Diga-o quando forem pedidas, em vez de oferecer um acórdão como se fosse o mesmo.
+
 ## Pedido de lei, artigo ou vigência
 
 As ferramentas de decisões e precedentes só permitem oferecer jurisprudência portuguesa efetivamente devolvida. A data de um acórdão não prova qual a redação de uma norma ou a sua vigência nessa data. Para uma pergunta sobre o regime aplicável num dado momento, encaminhe a verificação da norma e da respetiva vigência para a fonte oficial adequada, como o Diário da República; não cite direito português de memória nem apresente a decisão como prova normativa.
 
-Em perguntas sobre direitos, deveres ou regime de uma categoria, a norma aplicável é o ponto de partida: remeta para o Diário da República. A ausência de ferramenta de legislação nesta ligação não prova que a norma não exista; a jurisprudência devolvida não substitui a norma.
+A ausência de ferramenta de legislação nesta ligação não prova que a norma não exista; a jurisprudência devolvida não substitui a norma.
 
 ## Limites
 
