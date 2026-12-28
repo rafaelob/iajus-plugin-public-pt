@@ -14,16 +14,20 @@ proveniência da ligação e a nunca citar de memória.
 
 - **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT.
 - **Quatro instruções de pesquisa em português de Portugal:**
-  - `pesquisar-jurisprudencia-pt` - acórdãos do STJ, Tribunais da Relação (Lisboa, Porto,
-    Coimbra, Évora, Guimarães), STA, TCA-Sul e Norte, Tribunal Constitucional e Conflitos
-    via DGSI, e Tribunal de Contas via TCJure; acórdão uniformizador de jurisprudência. Pesquisável por
-    descritor ou por ECLI escrito no texto; o resultado traz a ligação de origem, e o ECLI não
-    vem no envelope.
+  - `pesquisar-jurisprudencia-pt` - acórdãos e decisões singulares do STJ, Tribunais da Relação (Lisboa,
+    Porto, Coimbra, Évora, Guimarães), STA, TCA-Sul e Norte, Tribunal Constitucional e Conflitos
+    via DGSI, e Tribunal de Contas via TCJure; acórdãos uniformizadores de jurisprudência (AUJ).
+    Por tema, frase exata ou número escrito no texto, com a ligação de origem quando disponível.
   - `verificar-citacoes-pt` - veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
     NÃO VERIFICÁVEL / FORA DE ÂMBITO) contra o registo e a ligação de origem.
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
   - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
     da decisão, relações entre decisões) e como responder sem citar direito português de memória.
+- **Espécies separadas:** acórdão, decisão singular ou sumária, acórdão uniformizador e acórdão do
+  Tribunal Constitucional são pedidos, lidos e citados como o que são, à maneira portuguesa.
+  Sentenças de primeira instância não constam do acervo.
+- **Roteiros por tarefa** na skill de pesquisa: dossiê, uniformização de jurisprudência, conferência
+  de citações e teste de uma tese.
 
 ## Fontes
 

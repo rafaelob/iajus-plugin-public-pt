@@ -1,6 +1,6 @@
 ---
 name: pesquisar-jurisprudencia-pt
-description: "Pesquisa jurisprudência portuguesa com pesquisar_decisoes e pesquisar_precedentes, escolhendo a modalidade e os filtros que cada uma aceita e preservando a proveniência."
+description: "Pesquisa jurisprudência portuguesa (acórdãos, decisões singulares e acórdãos uniformizadores) por tema, frase exata ou número, separa as espécies e cita à maneira portuguesa. Use quando pedirem decisões do STJ, do STA, das Relações, dos TCA, do Tribunal Constitucional ou do Tribunal de Contas."
 allowed-tools: mcp__iajus-pt__pesquisar_decisoes, mcp__plugin_iajus-pt_iajus-pt__pesquisar_decisoes, mcp__iajus-pt__pesquisar_precedentes, mcp__plugin_iajus-pt_iajus-pt__pesquisar_precedentes, mcp__iajus-pt__consultar_acervo, mcp__plugin_iajus-pt_iajus-pt__consultar_acervo
 ---
 
@@ -43,11 +43,11 @@ Para saber se uma frase aparece, use textual com frase_exata; para encontrar um 
 A entrada é fechada e varia por modo; consulta é obrigatória em hibrida, semantica e textual, e expressao é obrigatória em expressao. Use apenas filtros que o modo aceita:
 
 - hibrida: tribunal, classe, tipo_recurso e os campos comuns;
-- semantica: tribunal, um único ano e kind;
+- semantica: tribunal, um único ano e kind (a unidade de texto, por exemplo ementa, que corresponde ao sumário);
 - textual: tribunal, classe_sigla, frase_exata e os campos comuns;
 - expressao: tribunal, classe_sigla, ignorar_maiusculas, allow_unindexed_scan e os campos comuns.
 
-Os campos comuns são ano_min, ano_max, data_julgamento_min e data_julgamento_max (AAAA-MM-DD), relator, orgao_julgador, tipo e tipo_unidade. limite vai de 1 a 100 e, por defeito, é 20; ajuste à quantidade pedida. Em textual e expressao há também ordenar_por (textual: relevancia, ano ou tamanho; expressao: ano ou tamanho), direcao_ordenacao (asc ou desc) e tamanho_pagina. Em tribunal, use um código por chamada: pt_trl (Relação de Lisboa), pt_trp (Porto), pt_trc (Coimbra), pt_tre (Évora), pt_trg (Guimarães), pt_stj, pt_sta, pt_tc, pt_tcas (Sul) e pt_tcan (Norte). Para todas as Relações, omita o tribunal e diga que a pesquisa abrangeu todos os tribunais, ou faça uma chamada por Relação. Para outro órgão, veja o código na secção orgaos de consultar_acervo, sem o adivinhar.
+Os campos comuns são ano_min, ano_max, data_julgamento_min e data_julgamento_max (AAAA-MM-DD), relator, orgao_julgador, tipo (só como indicado em «Espécie da decisão») e tipo_unidade (o mesmo que kind na semântica). limite vai de 1 a 100 e, por defeito, é 20; ajuste à quantidade pedida. Em textual e expressao há também ordenar_por (textual: relevancia, ano ou tamanho; expressao: ano ou tamanho), direcao_ordenacao (asc ou desc) e tamanho_pagina. Em tribunal, use um código por chamada: pt_trl (Relação de Lisboa), pt_trp (Porto), pt_trc (Coimbra), pt_tre (Évora), pt_trg (Guimarães), pt_stj, pt_sta, pt_tc, pt_tcas (Sul) e pt_tcan (Norte). Para todas as Relações, omita o tribunal e diga que a pesquisa abrangeu todos os tribunais, ou faça uma chamada por Relação. Para outro órgão, veja o código na secção orgaos de consultar_acervo, sem o adivinhar.
 
 Exemplos (os argumentos completos de cada chamada):
 
@@ -62,6 +62,16 @@ Exemplos (os argumentos completos de cada chamada):
 Para obter mais resultados, repita consulta, filtros e limite com page_info.next_cursor em busca.cursor. Pare na quantidade pedida ou quando não houver continuação; não percorra todas as páginas sem necessidade. Híbrida, semântica e textual percorrem uma janela de até três páginas, limitada a 100 resultados; expressão usa a paginação do executor e pode não ter cursor na pesquisa sem índice. O fim da janela não prova o fim do acervo: refine o recorte.
 
 Em expressao, use uma expressão regular POSIX com âncora literal e escape os caracteres especiais dos identificadores. Só permita allow_unindexed_scan quando o pedido justificar uma pesquisa sem essa âncora. ignorar_maiusculas não elimina diferenças de acentuação.
+
+## Espécie da decisão
+
+Acórdão, decisão singular (ou sumária), acórdão uniformizador e acórdão do Tribunal Constitucional não se confundem, e sentenças de primeira instância não constam deste acervo. Leia [references/especies.md](references/especies.md) antes de citar ou de pedir uma só espécie. O essencial:
+
+- Diga a espécie pelo campo `especie`, quando vier. O campo `tipo` não a prova: traz acordao_colegiado também em decisões singulares. Sem `especie`, veja o sumário e o excerto; se indicarem decisão singular ou sumária, não lhe chame acórdão.
+- Atos de entidades que não são tribunais, como a Comissão Nacional de Proteção de Dados, não são acórdãos.
+- Em pesquisar_decisoes, envie filtros.tipo só se o esquema desta ligação listar o código da espécie pedida: acordao, decisao_singular, acordao_uniformizador ou acordao_forca_obrigatoria_geral, um por chamada; a modalidade semantica não tem este filtro. O código acordao deixa de fora os uniformizadores e os que têm força obrigatória geral: para todos os acórdãos, pesquise sem filtro e separe as decisões singulares. O valor acordao_colegiado não separa nada, porque todos os registos o têm: se for o único da lista, ou se o campo for texto livre, pesquise sem ele.
+- `especies_pesquisadas`, quando vier, diz o que a pesquisa cobriu; vazia quer dizer que a espécie pedida não é servida, não que não exista.
+- Separe a resposta por espécie e não as some numa contagem única.
 
 ## Pesquisa por número de processo
 
@@ -81,19 +91,19 @@ pesquisar_precedentes exige busca.filtros.tipo. Para um acórdão uniformizador,
 {"busca": {"numero": "1/2024", "filtros": {"tipo": "auj", "tribunal": "pt_stj"}, "limite": 5}}
 ```
 
-O número deste exemplo foi publicado no Diário da República em 2 de fevereiro de 2024. A presença do acórdão no IAJUS depende do acervo consultado. [Publicação oficial](https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-justica/1-2024-840060199)
+O campo `limite` aceita até 10 resultados. Esta pesquisa não tem cursor, ordenação configurável ou filtro por matéria. Para uniformizadores sobre um tema, use pesquisar_decisoes com o tema em consulta e, se o esquema listar esse código, filtros.tipo acordao_uniformizador; sem o código, leia a espécie de cada registo e confirme o número em pesquisar_precedentes. Preserve os estados e avisos devolvidos. Um resultado curto ou vazio descreve apenas a consulta efetuada.
 
-O campo `limite` aceita até 10 resultados. Esta pesquisa não tem cursor, ordenação configurável ou filtro por matéria. Para explorar um tema, pesquise também decisões. Preserve os estados e avisos devolvidos. Um resultado curto ou vazio descreve apenas a consulta efetuada.
-
-Leia `uniformizador_valido` em cada resultado quando existir: se for falso, não apresente o acórdão como uniformizador, mesmo que o tipo devolvido seja `auj`. Preserve a indicação de classificação inconsistente; um acórdão de Relação que cita um AUJ não é por isso o ato uniformizador. Distingua a identidade do precedente, o que o sumário sustenta e a sua eventual autoridade ou aplicação ao caso: não presuma força vinculativa, vigência ou aplicabilidade a partir da classificação. Não há histórico de redações dos precedentes nesta ligação.
+Leia `uniformizador_valido` em cada resultado quando existir: se for falso, não apresente o acórdão como uniformizador, mesmo que o tipo devolvido seja `auj`. Preserve a indicação de classificação inconsistente; um acórdão de Relação que cita um AUJ não é por isso o ato uniformizador. Distingua a identidade do precedente, o que o sumário sustenta e a sua eventual autoridade ou aplicação ao caso: não presuma força vinculativa, vigência ou aplicabilidade a partir da classificação. Num registo do STA, que também uniformiza jurisprudência, siga «Uniformização no STA» em [references/especies.md](references/especies.md). Não há histórico de redações dos precedentes nesta ligação.
 
 ## Resultado e citação
 
-Cite apenas elementos devolvidos: tribunal, número do processo ou do AUJ, data, excerto e ligação de origem quando presentes. Diga se dispõe apenas de metadados ou de um excerto; uma ligação não prova que a íntegra tenha sido lida nem concede direitos sobre o texto. Preserve a proveniência e eventuais limites de direitos, sem rotular uma ligação como oficial apenas pelo domínio. Se a ligação ou a íntegra não estiver disponível, diga-o. Um excerto não sustenta afirmações que não contém.
+Cite apenas elementos devolvidos, por esta ordem: espécie e tribunal, número do acórdão se o houver, data, processo n.º, relator e ligação de origem; por exemplo, «Acórdão do Supremo Tribunal de Justiça, de [data], proc. n.º [número], relator: [nome]». Se vier `citacao`, use-a como veio e diga o que `citacao_faltam` indicar. Junte o ECLI só se vier no registo; não o construa. Diga se dispõe apenas de metadados ou de um excerto; uma ligação não prova que a íntegra tenha sido lida nem concede direitos sobre o texto. Preserve a proveniência e eventuais limites de direitos, sem rotular uma ligação como oficial apenas pelo domínio. Se a ligação ou a íntegra não estiver disponível, diga-o.
 
 A data do julgamento situa o acórdão; não prova a redação nem a vigência de uma norma nessa data ou hoje. Se a pergunta depender do direito aplicável num dado momento, consulte a fonte normativa oficial adequada e indique que a pesquisa jurisprudencial, por si, não verifica a vigência.
 
 Não trate o limite de resultados como censo nem afirme completude.
+
+Para um dossiê, a uniformização de jurisprudência ou o teste de uma tese, siga [references/roteiros.md](references/roteiros.md).
 
 ## Fundamentação
 

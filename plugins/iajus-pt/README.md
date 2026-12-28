@@ -20,17 +20,25 @@ de pesquisa orientam o Claude a verificar o registo e a proveniência da ligaç�
 - **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT e ligações de origem.
 - **Quatro instruções de pesquisa em português de Portugal** que ensinam o Claude a escolher
   a modalidade adequada, aprofundar a pesquisa e verificar cada citação antes de responder:
-  - `pesquisar-jurisprudencia-pt` - acórdãos do STJ, Tribunais da Relação (Lisboa, Porto,
-    Coimbra, Évora, Guimarães), STA, TCA-Sul e Norte, Tribunal Constitucional e Conflitos
-    via DGSI, e Tribunal de Contas via TCJure; acórdão uniformizador de jurisprudência (AUJ). Pesquisável
-    por descritor ou por ECLI escrito no texto; o resultado traz a ligação de origem, e o ECLI
-    não vem no envelope.
+  - `pesquisar-jurisprudencia-pt` - acórdãos e decisões singulares do STJ, Tribunais da Relação (Lisboa,
+    Porto, Coimbra, Évora, Guimarães), STA, TCA-Sul e Norte, Tribunal Constitucional e Conflitos
+    via DGSI, e Tribunal de Contas via TCJure; acórdãos uniformizadores de jurisprudência (AUJ).
+    Por tema, frase exata ou número escrito no texto, com a ligação de origem quando disponível.
   - `verificar-citacoes-pt` - confere as citações de jurisprudência de uma peça contra a fonte,
     com veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
     NÃO VERIFICÁVEL / FORA DE ÂMBITO).
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
   - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
     da decisão, relações entre decisões) e como responder sem citar direito português de memória.
+- **Espécies separadas:** acórdão, decisão singular ou sumária, acórdão uniformizador e acórdão do
+  Tribunal Constitucional são pedidos, lidos e citados como o que são, à maneira portuguesa.
+  Sentenças de primeira instância não constam do acervo.
+- **Quatro subagentes** para trabalhos com mais de uma etapa. Analisam as fontes; é a conversa
+  principal que faz as pesquisas:
+  - `pesquisador-juris-pt` - dossiê de jurisprudência, separado por espécie.
+  - `conferente-citacoes-pt` - confere cada citação de um texto, incluindo a espécie.
+  - `uniformizacao-pt` - acórdãos uniformizadores e as decisões que os aplicam.
+  - `refutador-tese-pt` - procura jurisprudência contrária a uma tese.
 
 ## Fontes
 

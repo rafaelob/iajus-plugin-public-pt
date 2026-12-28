@@ -1,6 +1,6 @@
 ---
 name: estado-corpus-pt
-description: "Consulta a cobertura do acervo português da IAJUS com consultar_acervo e distingue zero medido de secção não medida ou falha."
+description: "Mostra que tribunais, anos e precedentes o acervo português da IAJUS cobre e quando foi medido, e distingue zero medido de secção não medida ou falha. Use quando perguntarem pela cobertura ou pela atualidade, ou antes de concluir que algo não existe no acervo."
 allowed-tools: mcp__iajus-pt__consultar_acervo, mcp__plugin_iajus-pt_iajus-pt__consultar_acervo
 ---
 
@@ -30,6 +30,7 @@ Leia o estado e as_of de cada secção separadamente. Informe quais secções fo
 - Um indicador nao_medido ou NOT_MEASURED, uma secção ausente, um erro ou um tempo de espera excedido não significam zero.
 - Se a resposta for parcial, identifique as secções ou partes que ficaram por medir. Uma secção bem-sucedida não valida as restantes.
 - A cobertura varia por tribunal e por ano: responda sobre o órgão e o período perguntados, com os números devolvidos, e não generalize para «todos os acórdãos».
+- As contagens por órgão não separam acórdãos de decisões singulares e incluem entidades que não são tribunais, como a Comissão Nacional de Proteção de Dados: escreva «decisões» ou «registos», não «acórdãos».
 - Trate as_of como o instante daquela medição. Não afirme atualidade, total final ou completude que a resposta não confirma.
 
 Reporte os valores e a proveniência como foram devolvidos. as_of refere-se à medição do acervo, não à vigência de uma norma nem à data de um julgamento. A cobertura não prova acesso à íntegra de cada documento, direitos de redistribuição, estatísticas privadas ou cobertura de fontes que não aparecem na resposta.

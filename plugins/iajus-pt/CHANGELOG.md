@@ -3,6 +3,42 @@
 Todas as alterações relevantes deste plugin são registadas aqui. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [2.0.26] - 2026-12-28
+
+### Adicionado
+
+- Acórdãos uniformizadores por tema: quando a ligação listar o código da espécie, a skill de pesquisa usa-o em pesquisar_decisoes; sem ele, continua a ler a espécie de cada registo.
+- A referência das espécies indica o código de cada uma e avisa que acordao não inclui os uniformizadores nem os acórdãos do Tribunal Constitucional com força obrigatória geral.
+
+### Alterado
+
+- Uniformização no STA: o aviso do registo decide. Um recurso não admitido, ou sem contradição, é um acórdão do STA e não um uniformizador.
+- As descrições das quatro skills dizem quando usar cada uma. Nenhuma ferramenta muda com esta versão.
+
+### Removido
+
+- A nota repetida sobre a publicação do AUJ de exemplo e a palavra-chave ou promessa de pesquisa por ECLI nas descrições: os registos do acervo não trazem ECLI. Procurar um ECLI escrito no texto continua possível.
+
+## [2.0.25] - 2026-12-28
+
+### Corrigido
+
+- A skill de pesquisa só manda usar filtros.tipo nas decisões quando a ligação listar o código da espécie pedida. O valor antigo acordao_colegiado está em todos os registos e não separa acórdãos de decisões singulares. Nenhuma ferramenta muda com esta versão.
+
+## [2.0.24] - 2026-12-28
+
+### Adicionado
+
+- Quatro subagentes: `pesquisador-juris-pt`, `conferente-citacoes-pt`, `uniformizacao-pt` e `refutador-tese-pt`. Analisam as fontes devolvidas; é a conversa principal que faz as pesquisas.
+
+### Alterado
+
+- As skills separam as espécies: acórdão, decisão singular ou sumária, acórdão uniformizador e acórdão do Tribunal Constitucional, com uma referência nova que diz como pedir, reconhecer e citar cada uma à maneira portuguesa.
+- Uma decisão singular deixa de poder ser apresentada como acórdão só porque o campo `tipo` diz acordao_colegiado. Atos de entidades que não são tribunais também não são chamados acórdãos.
+- `verificar-citacoes-pt`: a espécie errada torna a citação DIVERGENTE, mesmo com o número certo.
+- `fora-de-ambito-pt` diz que as sentenças de primeira instância não constam do acervo, e `estado-corpus-pt` que as contagens por órgão não separam as espécies.
+- As skills usam os campos `especie`, `especies_pesquisadas` e `citacao` quando vierem e funcionam sem eles. Nenhuma ferramenta muda com esta versão.
+
 ## [2.0.22] - 2026-12-23
 
 ### Alterado
