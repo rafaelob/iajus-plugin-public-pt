@@ -1,6 +1,6 @@
 ---
 name: verificar-citacoes-pt
-description: Confere citações de jurisprudência portuguesa uma a uma contra os registos e fontes devolvidos por pesquisar_decisoes e pesquisar_precedentes.
+description: 'Confere uma a uma as citações de jurisprudência portuguesa de um texto: existência, tribunal, data, espécie e fidelidade ao excerto, com um veredicto para cada uma. Use antes de entregar uma peça ou quando perguntarem se um acórdão citado existe ou diz o que lhe atribuem. Para procurar decisões novas, use pesquisar-jurisprudencia-pt.'
 ---
 
 # Verificar citações de jurisprudência portuguesa (IAJUS)
@@ -26,14 +26,14 @@ Exemplo para um excerto entre aspas:
 {"busca": {"modo": "textual", "consulta": "abuso de direito na modalidade de venire contra factum proprium", "filtros": {"frase_exata": true}}}
 ```
 
-Construa busca segundo o modo e os filtros portugueses que esse modo aceita (ver pesquisar-jurisprudencia-pt). Para o número oficial de AUJ, por exemplo, use `{"busca": {"numero": "1/2024", "filtros": {"tipo": "auj", "tribunal": "pt_stj"}}}`. O número foi publicado no [Diário da República em 02/02/2024](https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-justica/1-2024-840060199); isso não garante a sua presença no acervo IAJUS. Uma pesquisa de texto pode encontrar uma decisão que menciona o identificador, sem ser a decisão pedida.
+Construa busca segundo o modo e os filtros portugueses que esse modo aceita (ver pesquisar-jurisprudencia-pt). Para o número oficial de AUJ, por exemplo, use `{"busca": {"numero": "1/2024", "filtros": {"tipo": "auj", "tribunal": "pt_stj"}}}`. Uma pesquisa de texto pode encontrar uma decisão que menciona o identificador, sem ser a decisão pedida.
 
 Uma paráfrase não confirma um excerto entre aspas: se a frase exata não vier no texto devolvido, a citação literal não fica confirmada, mesmo que a ideia coincida.
 
 ## Veredictos
 
 - CONFIRMADA: encontrou o registo e os campos ou excertos devolvidos sustentam a parte específica verificada. Se só confirmam a identidade, não apresente a tese como confirmada.
-- DIVERGENTE: identificou o registo e um dado devolvido contradiz a afirmação; indique precisamente a diferença. Um campo ausente não é divergência.
+- DIVERGENTE: identificou o registo e a espécie, um dado ou o conteúdo devolvido contradiz a afirmação; indique precisamente a diferença. Um campo ausente não é divergência.
 - NÃO LOCALIZADA: uma pesquisa concluída não encontrou a referência. Significa apenas que não foi localizada neste pedido e recorte, não que a citação seja necessariamente fabricada.
 - NÃO VERIFICÁVEL: erro, tempo de espera excedido, resposta parcial, medida indisponível ou excerto insuficiente para comparar a afirmação.
 - FORA DE ÂMBITO: legislação, doutrina ou jurisprudência de outro ordenamento.
@@ -41,6 +41,8 @@ Uma paráfrase não confirma um excerto entre aspas: se a frase exata não vier 
 Reaja aos sinais da pesquisa como em pesquisar-jurisprudencia-pt: input_contract_refused, corrija a entrada; filtro_nao_suportado ou filtros_ignorados, preserve a restrição e informe que ela não foi aplicada. Só repita por modalidade ou fonte suportada com recorte equivalente; remover ou enfraquecer a restrição exige a escolha do utilizador; parcial, use o que veio, mas só declare NÃO LOCALIZADA depois de uma pesquisa concluída; completa com janela_limitada ou paginacao em busca_motivos, há mais para ver: continue pelo page_info.next_cursor devolvido; rate_limited, aguarde o retry_after_ms e repita uma vez. Em pesquisa incompleta com falha_busca ou timeout, declare o pedido original NÃO VERIFICÁVEL; uma tentativa mais estreita não completa o recorte original. Confirme a identidade pelos campos disponíveis: um acórdão que apenas cita o número não é o processo citado.
 
 Separe a confirmação de identidade pelos metadados da confirmação de uma afirmação pelo excerto. Votos, resultado, fundamentação ou tese exigem texto que os sustente; sem ele, declare a afirmação NÃO VERIFICÁVEL. Se o utilizador contestar o veredicto, volte a consultar com os identificadores disponíveis e indique o que conseguiu confirmar.
+
+Confira também a espécie. Chamar acórdão a uma decisão singular ou sumária, ou uniformizador a um acórdão que não o é, torna a citação DIVERGENTE mesmo com o número certo: dê a espécie certa e a citação corrigida. A prova é `especie`, `uniformizador_valido` ou o excerto (num registo do STA, que também uniformiza jurisprudência, `uniformizador_valido` falso só basta se o aviso ou o texto disser que não houve uniformização; de outro modo, essa parte é NÃO VERIFICÁVEL); o campo `tipo` não basta, porque traz acordao_colegiado também em decisões singulares. Se o registo não indicar a espécie, diga-o, sem a contar como divergência. Sentenças de primeira instância não constam do acervo português: NÃO VERIFICÁVEL.
 
 Nunca confirme de memória. Respeite `uniformizador_valido` e os avisos, quando devolvidos: um acórdão que cita um AUJ não é necessariamente o ato uniformizador. Não infira força vinculativa, aplicação ao caso ou vigência pela classificação. A data do julgamento não prova a redação nem a vigência de uma norma nessa data: para isso, remeta para a fonte normativa oficial adequada.
 
