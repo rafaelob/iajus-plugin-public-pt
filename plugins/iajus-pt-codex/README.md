@@ -12,7 +12,7 @@ proveniência da ligação e a nunca citar de memória.
 
 ## O que inclui
 
-- **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT.
+- **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT. Numa conta com plano pago, o servidor apresenta ainda mais nove ferramentas de jurisprudência; duas delas, a pesquisa por citações e o histórico de versões, ainda não têm dados.
 - **Quatro instruções de pesquisa em português de Portugal:**
   - `pesquisar-jurisprudencia-pt` - acórdãos e decisões singulares do STJ, Tribunais da Relação (Lisboa,
     Porto, Coimbra, Évora, Guimarães), STA, TCA-Sul e Norte, Tribunal Constitucional e Conflitos
@@ -21,8 +21,8 @@ proveniência da ligação e a nunca citar de memória.
   - `verificar-citacoes-pt` - veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
     NÃO VERIFICÁVEL / FORA DE ÂMBITO) contra o registo e a ligação de origem.
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
-  - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
-    da decisão, relações entre decisões) e como responder sem citar direito português de memória.
+  - `fora-de-ambito-pt` - que ferramentas cada conta tem, o que esta superfície NÃO serve (legislação,
+    doutrina, vigência, relações entre decisões) e como responder sem citar direito português de memória.
 - **Espécies separadas:** acórdão, decisão singular ou sumária, acórdão uniformizador e acórdão do
   Tribunal Constitucional são pedidos, lidos e citados como o que são, à maneira portuguesa.
   Sentenças de primeira instância não constam do acervo.
@@ -37,10 +37,11 @@ proveniência da ligação e a nunca citar de memória.
   em vez de presumir que toda ligação DGSI tem a mesma natureza.
 - **Tribunal de Contas:** TCJure (`tcjure.tcontas.pt`), não DGSI.
 
-Esta superfície é **de jurisprudência**. Não serve legislação portuguesa, doutrina nem vigência
-de normas, e não regista ferramenta para ler a íntegra de uma decisão nem para relações entre
-decisões: para o texto de uma lei, a fonte oficial é o Diário da República
-(diariodarepublica.pt).
+Esta superfície é **de jurisprudência**. Não serve legislação portuguesa, doutrina, vigência
+de normas nem relações entre decisões: para o texto de uma lei, a fonte oficial é o Diário da
+República (diariodarepublica.pt). As três ferramentas de qualquer conta não leem a íntegra de uma
+decisão: devolvem o sumário e excertos. Numa conta com plano pago, `obter_texto_acordao` lê a íntegra
+quando o acervo a tem.
 
 ## Como ligar
 

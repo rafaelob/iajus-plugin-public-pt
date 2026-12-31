@@ -17,6 +17,7 @@ Diga a ferramenta, os argumentos e a lacuna que cada pedido resolve.
 
 - pesquisar_precedentes, com tipo auj e o número oficial, para um acórdão uniformizador.
 - pesquisar_decisoes para as outras decisões, segundo a tabela da skill: o número ou a frase entre aspas em textual.
+- obter_texto_acordao, com o unit_id do registo, se a conversa principal a tiver (só numa conta com plano pago), quando o excerto não chegar para comparar a afirmação.
 
 ## O que entregar
 

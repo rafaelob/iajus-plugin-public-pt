@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "iajus-pt",
-      "version": "2.0.36",
+      "version": "2.0.38",
       "description": "Pesquisa e citação de jurisprudência portuguesa através do servidor MCP remoto IAJUS: STJ, Tribunais da Relação, STA, TCA Sul e Norte, Tribunal Constitucional e Tribunal dos Conflitos através da DGSI; Tribunal de Contas através do TCJure. Separa acórdãos, decisões singulares e uniformizadores. Quatro skills em português de Portugal: pesquisa, verificação de citações, cobertura do acervo e limites da ligação. Autenticação OAuth 2.1.",
       "source": {
         "source": "local",

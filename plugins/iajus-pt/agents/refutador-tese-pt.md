@@ -17,6 +17,7 @@ Diga a ferramenta, os argumentos e a lacuna que cada pedido resolve.
 
 - pesquisar_decisoes, para cada elo, com a posição contrária, com outras palavras e noutros tribunais.
 - pesquisar_precedentes, com tipo auj, quando se conhecer o número de um acórdão uniformizador pertinente.
+- obter_texto_acordao, com o unit_id do registo, se a conversa principal a tiver (só numa conta com plano pago), para ler a íntegra da decisão que sustenta uma objeção.
 
 ## O que entregar
 

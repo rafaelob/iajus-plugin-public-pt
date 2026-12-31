@@ -2,6 +2,24 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+## [2.0.38] - 2026-12-31
+
+### Corrigido
+
+- As skills deixam de dizer que nenhuma ferramenta lê a íntegra de uma decisão. Uma conta com plano pago tem `obter_texto_acordao`, que a lê página a página quando o acervo a tem; as outras contas continuam com o sumário e os excertos, e o assistente diz que não leu a íntegra.
+
+### Adicionado
+
+- `fora-de-ambito-pt` tem uma tabela com as ferramentas de cada conta. A pesquisa por citações e o histórico de redações de um precedente ainda não têm dados.
+- `pesquisar-jurisprudencia-pt` ensina a ler a decisão inteira e a dizer o que foi lido: a íntegra, o sumário ou uma parte. Cada ato mantém o seu nome: acórdão, decisão singular ou sumária, acórdão uniformizador e sentença.
+- `verificar-citacoes-pt` lê a íntegra, quando a conta a tem, antes de declarar uma afirmação NÃO VERIFICÁVEL.
+
+## [2.0.37] - 2026-12-30
+
+### Alterado
+
+- O README diz o que uma conta com plano pago vê: além das três, mais nove ferramentas de jurisprudência; a pesquisa por citações e o histórico de versões ainda não têm dados. As skills não mudam.
+
 ## [2.0.36] - 2026-12-28
 
 ### Alterado

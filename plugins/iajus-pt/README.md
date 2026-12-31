@@ -17,7 +17,7 @@ de pesquisa orientam o Claude a verificar o registo e a proveniência da ligaç�
 
 ## O que inclui
 
-- **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT e ligações de origem.
+- **Servidor MCP remoto** `iajus-pt` (`https://pt.mcp.iajus.com.br/mcp`) com `pesquisar_decisoes`, `pesquisar_precedentes` e `consultar_acervo` para a jurisprudência PT e ligações de origem. Numa conta com plano pago, o servidor apresenta ainda mais nove ferramentas de jurisprudência; duas delas, a pesquisa por citações e o histórico de versões, ainda não têm dados.
 - **Quatro instruções de pesquisa em português de Portugal** que ensinam o Claude a escolher
   a modalidade adequada, aprofundar a pesquisa e verificar cada citação antes de responder:
   - `pesquisar-jurisprudencia-pt` - acórdãos e decisões singulares do STJ, Tribunais da Relação (Lisboa,
@@ -28,8 +28,8 @@ de pesquisa orientam o Claude a verificar o registo e a proveniência da ligaç�
     com veredicto por citação (CONFIRMADA / DIVERGENTE / NÃO LOCALIZADA /
     NÃO VERIFICÁVEL / FORA DE ÂMBITO).
   - `estado-corpus-pt` - a cobertura do acervo PT agora (`consultar_acervo`), com o instante de cada medição.
-  - `fora-de-ambito-pt` - o que esta superfície NÃO serve (legislação, doutrina, vigência, íntegra
-    da decisão, relações entre decisões) e como responder sem citar direito português de memória.
+  - `fora-de-ambito-pt` - que ferramentas cada conta tem, o que esta superfície NÃO serve (legislação,
+    doutrina, vigência, relações entre decisões) e como responder sem citar direito português de memória.
 - **Espécies separadas:** acórdão, decisão singular ou sumária, acórdão uniformizador e acórdão do
   Tribunal Constitucional são pedidos, lidos e citados como o que são, à maneira portuguesa.
   Sentenças de primeira instância não constam do acervo.
@@ -48,10 +48,11 @@ de pesquisa orientam o Claude a verificar o registo e a proveniência da ligaç�
   em vez de presumir que toda ligação DGSI tem a mesma natureza.
 - **Tribunal de Contas:** TCJure (`tcjure.tcontas.pt`), não DGSI.
 
-Esta superfície é **de jurisprudência**. Não serve legislação portuguesa, doutrina nem vigência
-de normas, e não regista ferramenta para ler a íntegra de uma decisão nem para relações entre
-decisões: para o texto de uma lei, a fonte oficial é o Diário da República
-(diariodarepublica.pt).
+Esta superfície é **de jurisprudência**. Não serve legislação portuguesa, doutrina, vigência
+de normas nem relações entre decisões: para o texto de uma lei, a fonte oficial é o Diário da
+República (diariodarepublica.pt). As três ferramentas de qualquer conta não leem a íntegra de uma
+decisão: devolvem o sumário e excertos. Numa conta com plano pago, `obter_texto_acordao` lê a íntegra
+quando o acervo a tem.
 
 O corpus é VIVO e cresce continuamente; órgãos e anos novos aparecem na pesquisa
 sem alteração de plugin.
@@ -127,7 +128,8 @@ utilizador, e as skills não pré-autorizam nenhuma.
   ```
 
   Uma ferramenta de plugin chama-se `mcp__plugin_<plugin>_<servidor>__<ferramenta>`; aqui o
-  plugin e o servidor chamam-se ambos `iajus-pt`. O exemplo permite as três ferramentas do acervo.
+  plugin e o servidor chamam-se ambos `iajus-pt`. O exemplo permite as três ferramentas do acervo;
+  numa conta com plano pago aparecem ainda mais nove ferramentas, que não estão neste exemplo.
   O utilizador pode manter a aprovação de cada chamada conforme as
   [permissões do Claude Code](https://code.claude.com/docs/en/permissions).
 - **claude.ai e Cowork:** no separador **Connectors** do plugin, abra o conector `iajus-pt` e
