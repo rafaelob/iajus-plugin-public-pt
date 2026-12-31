@@ -1,6 +1,6 @@
 # Roteiros por tarefa
 
-Para trabalhos com mais de uma etapa. Escolha um roteiro, siga as regras da skill e as de especies.md, e separe a resposta por espécie. Se faltar uma fonte ou a pesquisa não terminar, diga a lacuna. A leitura fica pelos sumários e excertos devolvidos: esta ligação não lê a íntegra.
+Para trabalhos com mais de uma etapa. Escolha um roteiro, siga as regras da skill e as de especies.md, e separe a resposta por espécie. Se faltar uma fonte ou a pesquisa não terminar, diga a lacuna. Se obter_texto_acordao estiver na lista de ferramentas (só está numa conta com plano pago), leia a íntegra das decisões que sustentam a resposta, como em «Ler a decisão inteira» da skill. Se não estiver, a leitura fica pelos sumários e excertos devolvidos: diga-o.
 
 ## Dossiê de pesquisa
 
