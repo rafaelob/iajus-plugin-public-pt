@@ -1,6 +1,6 @@
 ---
 name: fora-de-ambito-pt
-description: "Diz o que a ligação portuguesa não serve e para onde remeter. Use quando pedirem o texto ou a vigência de uma lei portuguesa, doutrina, a íntegra de uma decisão, relações entre decisões, sentenças de primeira instância ou direito brasileiro. Para saber que tribunais e anos o acervo cobre, use estado-corpus-pt."
+description: "Diz o que a ligação portuguesa serve em cada conta, o que não serve e para onde remeter. Use quando pedirem o texto ou a vigência de uma lei portuguesa, doutrina, relações entre decisões, sentenças de primeira instância ou direito brasileiro, ou quando faltar a ferramenta que lê a íntegra de uma decisão. Para saber que tribunais e anos o acervo cobre, use estado-corpus-pt."
 ---
 
 # Âmbito da ligação portuguesa IAJUS
@@ -11,9 +11,27 @@ Consulte primeiro a lista de ferramentas desta ligação. Use apenas nomes prese
 
 ## O que a ligação serve
 
-Jurisprudência portuguesa: pesquisar_decisoes (decisões), pesquisar_precedentes (precedentes qualificados, como acórdãos uniformizadores) e consultar_acervo (cobertura do acervo).
+Jurisprudência portuguesa: decisões, precedentes qualificados, como acórdãos uniformizadores, e a cobertura do acervo.
 
 Constam acórdãos e um número reduzido de decisões singulares dos tribunais superiores; sentenças de primeira instância não constam. Diga-o quando forem pedidas, em vez de oferecer um acórdão como se fosse o mesmo.
+
+## O que cada conta tem
+
+As ferramentas dependem do plano da conta. Não infira o plano: veja a lista de ferramentas desta ligação, que é a que vale nesta conversa.
+
+| Conta | Ferramentas | O que fazem |
+|---|---|---|
+| Qualquer conta | pesquisar_decisoes | Pesquisa decisões em todas as modalidades e devolve o sumário ou excertos |
+| Qualquer conta | pesquisar_precedentes | Pesquisa precedentes qualificados, como acórdãos uniformizadores |
+| Qualquer conta | consultar_acervo | Diz que tribunais e anos o acervo cobre e quando foi medido |
+| Só com plano pago | obter_texto_acordao | Lê a íntegra de uma decisão, quando o acervo a tem, ou o sumário |
+| Só com plano pago | buscar_hibrida, buscar_semantica, buscar_fts, buscar_regex | Cada uma é uma modalidade de pesquisar_decisoes, sobre as mesmas decisões, com esquema próprio |
+| Só com plano pago | buscar_qualificada, obter_estatisticas_base | Os precedentes de pesquisar_precedentes e a cobertura de consultar_acervo, com esquema próprio |
+| Só com plano pago | buscar_por_citacoes, obter_versoes_qualificada | Relações entre decisões e redações de um precedente: ainda sem dados, recusam e dizem porquê |
+
+Para pesquisar, siga pesquisar-jurisprudencia-pt: as ferramentas de pesquisa do plano pago não acrescentam decisões ao acervo. O que o plano pago acrescenta é a leitura da íntegra.
+
+Se obter_texto_acordao não estiver na lista, não diga que a decisão não tem íntegra: diga que não a leu, remeta para a ligação de origem devolvida ou peça a decisão ao utilizador. Se lhe perguntarem porquê, explique que a leitura da íntegra é das contas com plano pago, sem preços nem promessas.
 
 ## Pedido de lei, artigo ou vigência
 
@@ -23,7 +41,7 @@ A ausência de ferramenta de legislação nesta ligação não prova que a norma
 
 ## Limites
 
-Esta ligação não tem ferramenta registada para legislação, doutrina, vigência de normas, leitura da íntegra de uma decisão, histórico de redações de um precedente ou relações entre decisões. Não transporte filtros ou capacidades do perfil brasileiro para Portugal, nem substitua a ligação portuguesa pela brasileira, mesmo com aviso: direito brasileiro não responde a uma pergunta de direito português.
+Nenhuma conta tem ferramenta para legislação, doutrina ou vigência de normas. As relações entre decisões e o histórico de redações de um precedente ainda não têm dados em nenhuma conta. Não transporte filtros ou capacidades do perfil brasileiro para Portugal, nem substitua a ligação portuguesa pela brasileira, mesmo com aviso: direito brasileiro não responde a uma pergunta de direito português.
 
 Só diga que uma capacidade está disponível se a ferramenta correspondente aparecer nesta ligação. Se não houver uma ferramenta adequada, explique o limite e ofereça a alternativa disponível, como a ligação de origem devolvida ou o documento fornecido pelo utilizador, sem anunciar funções futuras. Uma ligação ou metadados não demonstram que a íntegra foi lida ou que há direitos de redistribuição.
 

@@ -1,6 +1,6 @@
 ---
 name: pesquisar-jurisprudencia-pt
-description: "Pesquisa jurisprudência portuguesa (acórdãos, decisões singulares e acórdãos uniformizadores) por tema, frase exata ou número, separa as espécies e cita à maneira portuguesa. Use quando pedirem decisões do STJ, do STA, das Relações, dos TCA, do Tribunal Constitucional ou do Tribunal de Contas. Para conferir citações já escritas, use verificar-citacoes-pt."
+description: "Pesquisa jurisprudência portuguesa (acórdãos, decisões singulares e acórdãos uniformizadores) por tema, frase exata ou número, separa as espécies e cita à maneira portuguesa. Use quando pedirem decisões do STJ, do STA, das Relações, dos TCA, do Tribunal Constitucional ou do Tribunal de Contas, ou a leitura de uma delas. Para conferir citações já escritas, use verificar-citacoes-pt."
 ---
 
 # Pesquisar jurisprudência portuguesa (IAJUS)
@@ -92,11 +92,24 @@ pesquisar_precedentes exige busca.filtros.tipo. Para um acórdão uniformizador,
 
 O campo `limite` aceita até 10 resultados. Esta pesquisa não tem cursor, ordenação configurável ou filtro por matéria. Para uniformizadores sobre um tema, use pesquisar_decisoes com o tema em consulta e, se o esquema listar esse código, filtros.tipo acordao_uniformizador; sem o código, leia a espécie de cada registo e confirme o número em pesquisar_precedentes. Preserve os estados e avisos devolvidos. Um resultado curto ou vazio descreve apenas a consulta efetuada.
 
-Leia `uniformizador_valido` em cada resultado quando existir: se for falso, não apresente o acórdão como uniformizador, mesmo que o tipo devolvido seja `auj`. Preserve a indicação de classificação inconsistente; um acórdão de Relação que cita um AUJ não é por isso o ato uniformizador. Distingua a identidade do precedente, o que o sumário sustenta e a sua eventual autoridade ou aplicação ao caso: não presuma força vinculativa, vigência ou aplicabilidade a partir da classificação. Num registo do STA, que também uniformiza jurisprudência, siga «Uniformização no STA» em [references/especies.md](references/especies.md). Não há histórico de redações dos precedentes nesta ligação.
+Leia `uniformizador_valido` em cada resultado quando existir: se for falso, não apresente o acórdão como uniformizador, mesmo que o tipo devolvido seja `auj`. Preserve a indicação de classificação inconsistente; um acórdão de Relação que cita um AUJ não é por isso o ato uniformizador. Distingua a identidade do precedente, o que o sumário sustenta e a sua eventual autoridade ou aplicação ao caso: não presuma força vinculativa, vigência ou aplicabilidade a partir da classificação. Num registo do STA, que também uniformiza jurisprudência, siga «Uniformização no STA» em [references/especies.md](references/especies.md). O histórico de redações dos precedentes ainda não tem dados nesta ligação.
+
+## Ler a decisão inteira
+
+A leitura da íntegra depende da conta: `obter_texto_acordao` só aparece na lista de ferramentas de uma conta com plano pago. Se aparecer, use-a quando a resposta depender de votos, fundamentação, tese ou resultado, em vez de concluir pelo excerto.
+
+1. Passe o `unit_id` do registo escolhido, que nas decisões pode vir dentro de family_meta. Se o registo de um precedente não o trouxer, procure o mesmo acórdão com pesquisar_decisoes.
+2. Leia página a página: repita a chamada com `offset` igual ao `next_offset` recebido e com o mesmo `versao_texto`, até `next_offset` vir null. Uma página não é a decisão inteira: se parar antes, diga até onde leu.
+3. Veja `conteudo` antes de citar: `inteiro_teor` é a íntegra; `ementa` é só o sumário, porque o acervo não tem a íntegra ou não a pode servir; `texto_da_unidade` é só a parte indexada. Votos, fundamentação e resultado só se afirmam pela íntegra ou pelo que o sumário disser.
+4. Para um ponto concreto, use `consulta`, com `modo` igual a `exato` para uma frase literal, ou `secao`, e leia o contexto antes de concluir.
+
+O nome da ferramenta diz acórdão, mas ela abre também outras espécies. Cada ato mantém o seu nome: um acórdão uniformizador cita-se como tal, uma decisão singular (ou sumária) nunca passa a acórdão por ter sido lida ali, e uma sentença, ato da primeira instância, não consta do acervo.
+
+Se a ferramenta não aparecer na lista, trabalhe com o sumário e os excertos, diga que não leu a íntegra e remeta para a ligação de origem ou peça a decisão ao utilizador.
 
 ## Resultado e citação
 
-Cite apenas elementos devolvidos, por esta ordem: espécie e tribunal, número do acórdão se o houver, data, processo n.º, relator e ligação de origem; por exemplo, «Acórdão do Supremo Tribunal de Justiça, de [data], proc. n.º [número], relator: [nome]». Se vier `citacao`, use-a como veio e diga o que `citacao_faltam` indicar. Junte o ECLI só se vier no registo; não o construa. Diga se dispõe apenas de metadados ou de um excerto; uma ligação não prova que a íntegra tenha sido lida nem concede direitos sobre o texto. Preserve a proveniência e eventuais limites de direitos, sem rotular uma ligação como oficial apenas pelo domínio. Se a ligação ou a íntegra não estiver disponível, diga-o.
+Cite apenas elementos devolvidos, por esta ordem: espécie e tribunal, número do acórdão se o houver, data, processo n.º, relator e ligação de origem; por exemplo, «Acórdão do Supremo Tribunal de Justiça, de [data], proc. n.º [número], relator: [nome]». Se vier `citacao`, use-a como veio e diga o que `citacao_faltam` indicar. Junte o ECLI só se vier no registo; não o construa. Diga se leu a íntegra ou se dispõe apenas de metadados, do sumário ou de um excerto; uma ligação não prova que a íntegra tenha sido lida nem concede direitos sobre o texto. Preserve a proveniência e eventuais limites de direitos, sem rotular uma ligação como oficial apenas pelo domínio. Se a ligação ou a íntegra não estiver disponível, diga-o.
 
 A data do julgamento situa o acórdão; não prova a redação nem a vigência de uma norma nessa data ou hoje. Se a pergunta depender do direito aplicável num dado momento, consulte a fonte normativa oficial adequada e indique que a pesquisa jurisprudencial, por si, não verifica a vigência.
 
@@ -104,8 +117,8 @@ Não trate o limite de resultados como censo nem afirme completude.
 
 ## Fundamentação
 
-Identifique tribunal, processo, data e relator pelos metadados ou excertos devolvidos. Votos, resultado, fundamentação e tese exigem um excerto que os sustente; sem ele, diga que não localizou esse dado, sem completar de memória. Se o utilizador contestar, repita a pesquisa com os identificadores disponíveis e indique o que o resultado efetivamente confirma.
+Identifique tribunal, processo, data e relator pelos metadados ou excertos devolvidos. Votos, resultado, fundamentação e tese exigem texto que os sustente, de um excerto ou da íntegra lida; sem ele, diga que não localizou esse dado, sem completar de memória. Se o utilizador contestar, repita a pesquisa com os identificadores disponíveis e indique o que o resultado efetivamente confirma.
 
 ## O que esta ligação não faz
 
-Não há ferramenta registada para ler a íntegra de uma decisão, obter relações entre decisões ou histórico de redações de um precedente; também não há legislação nem doutrina. Remeta para a ligação de origem devolvida, quando existir, ou peça ao utilizador a decisão. Não substitua a ligação portuguesa pela brasileira.
+Nesta ligação não há legislação nem doutrina, e as relações entre decisões e o histórico de redações de um precedente ainda não têm dados. Não substitua a ligação portuguesa pela brasileira.

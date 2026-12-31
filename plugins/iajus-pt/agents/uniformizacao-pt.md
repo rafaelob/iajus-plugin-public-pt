@@ -17,6 +17,7 @@ Diga a ferramenta, os argumentos e a lacuna que cada pedido resolve.
 
 - pesquisar_precedentes, com tipo auj e o número oficial (n/AAAA), que não é o número do processo. Esta ferramenta não pesquisa por matéria.
 - pesquisar_decisoes sobre o tema, quando não houver número, com filtros.tipo acordao_uniformizador se o esquema da ligação listar esse código; se não, leia a espécie de cada registo e procure nos excertos a menção ao acórdão uniformizador. Serve também para achar as decisões que o aplicam.
+- obter_texto_acordao, com o unit_id do registo, se a conversa principal a tiver (só numa conta com plano pago), para ler no próprio texto o sentido da uniformização.
 
 ## O que entregar
 
